@@ -1,113 +1,96 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ContextLock | Only the Right People Get Access.</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ContextLock</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--n:#101D35;--b:#4169E1;--g:#f5f6f9;--l:#e1e5ee}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 'DM Sans',sans-serif;color:var(--n);background:var(--g)}
-h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}h1{font-size:2.4rem;margin:.2em 0}
-nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--n);padding:10px 16px}nav b{color:#fff;margin-right:auto;font:800 18px Manrope}
-nav button{background:none;color:#cbd5ee;border:0}nav button.on{background:var(--b);color:#fff}
-main{max-width:1080px;margin:auto;padding:20px}
-button{font:600 14px 'DM Sans';padding:8px 14px;border-radius:6px;border:1px solid var(--l);background:#fff;color:var(--n);cursor:pointer}
-button.p,button.sel{background:var(--b);border-color:var(--b);color:#fff}button:disabled{opacity:.5}
-.card{background:#fff;border:1px solid var(--l);border-radius:8px;padding:16px;margin:10px 0}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.split{display:grid;grid-template-columns:3fr 2fr;gap:16px}@media(max-width:760px){.split{grid-template-columns:1fr}}
-#drop{border:2px dashed var(--b);text-align:center}canvas{max-width:100%;border:1px solid var(--l);display:block}
-.HIGH{border-left:5px solid #c62f3b}.MEDIUM{border-left:5px solid #c98200}.LOW{border-left:5px solid #2e8b57}
-.num{font:800 32px Manrope}.bar{height:10px;background:var(--b);border-radius:5px}[hidden]{display:none!important}
-</style></head><body>
-<nav id="nav"><b>ContextLock</b></nav><main>
-<section id="Home"><h1>Your privacy deserves a checkpoint.</h1>
-<p>Detect sensitive information, understand your exposure, and protect your content before sharing it.</p>
-<div class="row"><button class="p" data-go="Scanner">Start Privacy Scan</button><button data-go="About">Explore How It Works</button></div></section>
-<section id="Dashboard" hidden></section>
-<section id="Scanner" hidden><h2>Privacy scanner</h2>
-<div id="drop" class="card"><p>Drop a JPG, PNG or WEBP here (10 MB max)</p><input id="file" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="row" style="justify-content:center">Demo fixtures (fictional):<button data-s="0">Social post</button><button data-s="1">Personal details</button><button data-s="2">Mixed numbers</button></p></div>
-<div class="row"><button class="p" id="scan" disabled>Scan for Privacy Risks</button><button id="clear">Remove image</button><span id="status" role="status"></span></div>
-<div id="work" class="split" hidden><div><div class="row"><button id="orig">Original</button><button id="prot" class="sel">Protected</button></div><canvas id="view"></canvas>
-<div class="row" style="margin-top:8px"><button class="p" id="dl">Download protected PNG</button><button id="reset">Reset protection</button></div>
-<p>Inspect the exported image before sharing. Detection can miss things.</p></div><div id="findings"></div></div></section>
-<section id="History" hidden></section><section id="Settings" hidden></section>
-<section id="About" hidden><h2>How it works</h2><p>Scan, understand, protect, preview, share.</p>
-<div class="card"><h3>Works now</h3>OCR detection of emails, phone numbers, possible IDs, keyword-based addresses and labelled credentials; EXIF GPS; blur, redact and PNG export.</div>
-<div class="card"><h3>Planned, not built</h3>Faces, licence plates, private messages, bank details, documents, video, browser extension, mobile share sheets and social platform integrations.</div>
-<div class="card"><h3>Privacy</h3>Images are processed in your browser and are not uploaded. The OCR engine, libraries and fonts are downloaded from public CDNs.</div>
-<p>Team CHAOTIC THREAD: Bhumika Mohanty (Team Leader), Chaitanya Agrawal.</p></section></main>
+:root{--bg:#0B1220;--s:#101B2D;--c:#17243A;--b:#4F7CFF;--y:#38BDF8;--t:#F8FAFC;--m:#94A3B8;--r:#EF4444;--w:#F59E0B;--g:#22C55E;--l:#26364f}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:14px/1.55 Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}h1{font-size:clamp(26px,3.5vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}h3{font-size:15px;margin-bottom:10px}p,small{color:var(--m)}
+button,.btn{font:600 13px Manrope,sans-serif;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:8px;padding:9px 14px;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{border-color:var(--y)}.p{background:var(--b);border-color:var(--b)}.on{background:#24427f;border-color:var(--y)}
+input,select{font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:8px;padding:8px}
+input[type=checkbox]{accent-color:var(--b);width:18px;height:18px}
+.nav{display:flex;gap:18px;align-items:center;padding:14px 5vw;border-bottom:1px solid var(--l);flex-wrap:wrap}.logo{font-weight:800;font-size:17px;margin-right:auto}.logo:before{content:"◧ ";color:var(--y)}
+.wrap{padding:36px 5vw;max-width:1200px;margin:auto}.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+aside{background:var(--s);border-right:1px solid var(--l);padding:18px;display:flex;flex-direction:column;gap:4px}aside a{padding:9px 10px;border-radius:8px;color:var(--m)}aside a.on{color:var(--t)}
+main{padding:22px 28px;min-width:0}.top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.top input{flex:1;min-width:0;max-width:340px;margin-right:auto}
+.g{display:grid;gap:14px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.two{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:14px 0;align-items:start}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:18px;min-width:0}.num{font-size:30px;font-weight:800}
+.tag{font-size:12px;border:1px solid;border-radius:20px;padding:1px 9px;white-space:nowrap}.High{color:var(--r)}.Medium{color:var(--w)}.Low,.Protected{color:var(--g)}.Review{color:var(--w)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:120px}.line{padding:10px 0;border-bottom:1px solid var(--l)}
+canvas{width:100%;height:auto;border-radius:10px;display:block}.scan{position:relative;overflow:hidden}.scan:after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--y);box-shadow:0 0 18px var(--y);animation:s 2s ease-in-out infinite alternate}@keyframes s{from{top:0}to{top:99%}}
+table{width:100%;border-collapse:collapse;min-width:620px}td,th{padding:10px;border-bottom:1px solid var(--l);text-align:left}.thumb{width:42px;height:30px;border-radius:5px;background:linear-gradient(135deg,var(--b),var(--s))}
+.bar{height:8px;background:var(--s);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--w),var(--r))}
+.drop{border:2px dashed var(--b);border-radius:14px;padding:30px;text-align:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.hero h1{font-size:clamp(32px,4.6vw,54px)}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--b);padding:11px 16px;border-radius:10px;display:none;z-index:9}
+dialog{background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:14px;padding:22px;max-width:380px;margin:auto}
+details{border-bottom:1px solid var(--l);padding:12px 0}
+@media(max-width:800px){.app,.two,.hero{grid-template-columns:minmax(0,1fr)}aside{flex-direction:row;overflow-x:auto;white-space:nowrap;padding:10px}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){.scan:after{animation:none}}
+</style></head><body><div id="root"></div><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script>
-const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},save=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
-let cfg=Object.assign({auto:false,email:true,phone:true,gps:true,alerts:true,history:true},load('cl_cfg',{})),hist=load('cl_hist',[]);
-let img=null,items=[],rec=null,showOrig=false,busy=false,gen=0;
-const pages=['Home','Dashboard','Scanner','History','Settings','About'];
-pages.forEach(p=>{const b=el('button',p);b.dataset.go=p;$('#nav').append(b)});
-function go(p){pages.forEach(x=>$('#'+x).hidden=x!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));stats()}
-document.addEventListener('click',e=>{const d=e.target.dataset;if(d.go)go(d.go);if(d.s)sample(+d.s)});
+const $=s=>document.querySelector(s),go=h=>location.hash=h;
+const F=[['Email address','riya@example.com','High',22,90],['Phone number','+91 98XXXXXX21','High',22,160],['Address','21 Sample Street','Medium',12,230],['Personal identifier','XXXX-XXXX-1234','High',22,300]];
+const fresh=()=>F.map(f=>({a:null,sel:true,x:60,y:f[4],w:420,h:44}));
+let S=fresh(),img=null,name='sample-id-card.png',undo=[],redo=[],power=14,before=false,timer,drag,q='',rf='All',pf='All',df='';
+let cfg={act:'blur',power:14,preview:false,Email:true,Phone:true,Address:true,Identifier:true,High:true,Medium:true,Low:false,history:true,notify:true};
+let H=[['boarding-pass.jpg','2026-12-29',82,'Protected'],['team-chat.png','2026-12-28',54,'Protected'],['college-id.jpg','2026-12-27',76,'Review'],['event-photo.jpg','2026-12-26',18,'Protected'],['invoice.png','2026-12-24',61,'Review'],['desk-setup.jpg','2026-12-22',12,'Protected']];
+const lvl=n=>n>=70?'High':n>=40?'Medium':'Low',tag=t=>`<span class="tag ${t}">${t}</span>`;
+const on=()=>[0,1,2,3].filter(i=>cfg[['Email','Phone','Address','Identifier'][i]]);
+const prot=i=>S[i].a=='blur'||S[i].a=='redact';
+const score=()=>on().reduce((n,i)=>n+(prot(i)?0:F[i][3]),0);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.t);t.t=setTimeout(()=>t.style.display='none',2500)}
+function modal(h,b){$('#dlg').innerHTML=`<h3>${h}</h3><p>${b}</p><form method="dialog"><br><button class="p">Close</button></form>`;$('#dlg').showModal()}
 
-const samples=[['Riya @riya_demo','Loved the meetup today!','Email: riya.demo@example.com','Phone: +91 98765 43210'],
-['Delivery details (fictional)','Name: Asha Example','Address: Flat 12, Lotus Road, Sector 9','PAN: ABCDE1234F','Email: asha@example.org'],
-['Quarterly report','Visitors 12000 15000 18000','Date 12/11/2026   Total 4520.75','Order 000482','Contact: 98765 01234','password: demo1234']];
-function setImg(src){reset();img=src;$('#scan').disabled=false;$('#work').hidden=false;draw();if(cfg.auto)scan()}
-function reset(){gen++;img=null;items=[];rec=null;$('#scan').disabled=true;$('#work').hidden=true;$('#findings').replaceChildren();$('#status').textContent=''}
-function sample(i){const c=el('canvas');c.width=1000;c.height=600;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,600);x.fillStyle='#111';x.font='34px Arial';samples[i].forEach((t,n)=>x.fillText(t,50,80+n*80));setImg(c)}
-async function open(f){if(!f)return;reset();
-if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10485760){$('#status').textContent='Choose a JPG, PNG or WEBP under 10 MB.';return}
-const g=gen;try{const bm=await createImageBitmap(f);if(bm.width*bm.height>24e6)throw 0;
-let gps=null;if(cfg.gps)try{gps=await exifr.gps(f)}catch{}
-if(g!==gen)return;bm.gps=gps;setImg(bm)}catch{$('#status').textContent='This image is unreadable or over 24 megapixels.'}}
-$('#file').onchange=e=>{open(e.target.files[0]);e.target.value=''};
-const drop=$('#drop');drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();open(e.dataTransfer.files[0])};
-$('#clear').onclick=reset;
+function paint(id,fx,boxes){const c=$('#'+id);if(!c)return;const W=800,Hh=img?Math.round(800*img.height/img.width):480;c.width=W;c.height=Hh;const x=c.getContext('2d');
+if(img)x.drawImage(img,0,0,W,Hh);else{x.fillStyle='#e8eef8';x.fillRect(0,0,W,480);x.fillStyle='#1e3a6e';x.fillRect(0,0,W,62);x.fillStyle='#fff';x.font='700 24px sans-serif';x.fillText('Sample member card (fictional)',40,39);x.fillStyle='#b9c7e0';x.fillRect(560,100,190,220);x.fillStyle='#16233d';F.forEach((f,i)=>{x.font='13px sans-serif';x.fillText(f[0],70,f[4]+2);x.font='600 24px sans-serif';x.fillText(f[1],70,f[4]+30)})}
+on().forEach(i=>{const b=S[i];if(fx&&b.a=='redact'){x.fillStyle='#000';x.fillRect(b.x,b.y,b.w,b.h)}
+if(fx&&b.a=='blur'){const k=Math.max(10,power),t=document.createElement('canvas');t.width=Math.ceil(b.w/k);t.height=Math.ceil(b.h/k);t.getContext('2d').drawImage(c,b.x,b.y,b.w,b.h,0,0,t.width,t.height);x.imageSmoothingEnabled=false;x.drawImage(t,b.x,b.y,b.w,b.h);x.imageSmoothingEnabled=true}
+if(boxes){x.strokeStyle=F[i][2]=='High'?'#EF4444':'#F59E0B';x.lineWidth=b.sel?4:2;x.strokeRect(b.x,b.y,b.w,b.h);x.fillStyle=x.strokeStyle;x.font='700 15px sans-serif';x.fillText(i+1,b.x+b.w+8,b.y+26)}})}
 
-const rules=[
-['Email address','HIGH',/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'Can be used for spam, phishing or account targeting.','email'],
-['Phone number','HIGH',/(?<![\d+])(?<!\d[ -])(\+\d{1,3}[ -]?)?(\d{5}[ -]?\d{5}|\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4})(?![ -]?\d)/g,'Enables unwanted calls, scams or SIM-related fraud.','phone'],
-['Possible ID number','MEDIUM',/\b[A-Z]{5}\d{4}[A-Z]\b|(?<=(aadhaar|aadhar|uid|id)\b.{0,12})\b\d{4} ?\d{4} ?\d{4}\b/gi,'Looks like an identifier. Verify it yourself.'],
-['Possible address','MEDIUM',/^(?=.*\d)(?=.*\b(street|road|lane|sector|nagar|flat|block|avenue|apartment)\b).+$/gi,'May reveal where someone lives. Keyword match only.'],
-['Credential','HIGH',/\b(password|passwd|api[ _-]?key|token|secret)\s*[:=]\s*\S+/gi,'Could give someone access to an account or service.']];
-function detect(lines){const out=[];for(const l of lines){let s='';const ws=l.words.map(w=>{if(s)s+=' ';const a=s.length;s+=w.text;return{...w,a,z:s.length}});
-for(const[type,sev,re,why,key]of rules){if(key&&!cfg[key])continue;for(const m of s.matchAll(re)){const hit=ws.filter(w=>w.a<m.index+m[0].length&&w.z>m.index);if(!hit.length)continue;
-const conf=Math.round(hit.reduce((t,w)=>t+w.confidence,0)/hit.length);if(conf<30)continue;
-const x=Math.min(...hit.map(w=>w.bbox.x0)),y=Math.min(...hit.map(w=>w.bbox.y0));
-out.push({type,sev,why,value:m[0],conf,act:'Redact',box:[x-6,y-6,Math.max(...hit.map(w=>w.bbox.x1))-x+12,Math.max(...hit.map(w=>w.bbox.y1))-y+12]})}}}return out}
-function canvasOf(protect){const c=el('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);
-if(protect)[...items].sort((a,b)=>(a.act==='Redact')-(b.act==='Redact')).forEach(f=>{if(!f.box||f.act==='Keep')return;const[a,b,w,h]=f.box;
-if(f.act==='Redact'){x.fillStyle='#000';x.fillRect(a,b,w,h)}else{const t=el('canvas');t.width=Math.max(2,Math.round(w/h*3));t.height=3;t.getContext('2d').drawImage(c,a,b,w,h,0,0,t.width,3);x.drawImage(t,a,b,w,h)}});return c}
-function draw(){const v=$('#view'),s=canvasOf(!showOrig);v.width=s.width;v.height=s.height;const x=v.getContext('2d');x.drawImage(s,0,0);
-if(!showOrig){x.lineWidth=Math.max(2,v.width/500);x.strokeStyle='#4169E1';items.forEach(f=>f.box&&f.act==='Keep'&&x.strokeRect(...f.box))}
-$('#orig').classList.toggle('sel',showOrig);$('#prot').classList.toggle('sel',!showOrig)}
-$('#orig').onclick=()=>{showOrig=true;draw()};$('#prot').onclick=()=>{showOrig=false;draw()};
-function score(){const open=items.filter(f=>f.act==='Keep');return Math.min(100,open.reduce((t,f)=>t+{HIGH:25,MEDIUM:12,LOW:5}[f.sev]+(f.conf>=85?5:0),0))}
-function record(){if(!rec)return;Object.assign(rec,{types:items.map(f=>f.type),high:items.filter(f=>f.sev==='HIGH').length,score:score()});save('cl_hist',hist)}
-function list(){const box=$('#findings'),s=score();box.replaceChildren(el('h3',`Risk score: ${s}/100`),el('p','Demo estimate, not a certified rating. Each visible finding adds 25 (high) or 12 (medium), plus 5 if confidence is 85% or more. Capped at 100.'));
-if(cfg.alerts&&items.some(f=>f.sev==='HIGH'&&f.act==='Keep'))box.append(el('div','High-risk information is still visible.','card HIGH'));
-if(!items.length)box.append(el('p','No matches found. This does not prove the image is safe, so check it yourself.'));
-items.forEach(f=>{const d=el('div',null,'card '+f.sev);d.append(el('b',`${f.type} · ${f.sev}`),el('div',f.value),el('small',f.why+(f.box?` Confidence ${f.conf}% at x ${f.box[0]}, y ${f.box[1]}.`:' Removed from the exported PNG.')));
-if(f.box){const r=el('div',null,'row');['Blur','Redact','Keep'].forEach(a=>{const b=el('button',a,f.act===a?'sel':'');b.onclick=()=>{f.act=a;showOrig=false;draw();list();record()};r.append(b)});d.append(r)}box.append(d)})}
-let worker;
-async function scan(){if(!img||busy)return;busy=true;const g=gen;$('#scan').disabled=true;$('#status').textContent='Reading text. The first scan downloads the OCR engine.';
-try{worker??=await Tesseract.createWorker('eng');const{data}=await worker.recognize(canvasOf(false));if(g!==gen)return;
-items=detect(data.lines);if(img.gps)items.push({type:'GPS location',sev:'MEDIUM',why:'The file records where the photo was taken.',value:`${img.gps.latitude.toFixed(4)}, ${img.gps.longitude.toFixed(4)}`,conf:100,act:'Keep'});
-rec={date:new Date().toISOString(),protected:0};if(cfg.history)hist.unshift(rec);record();draw();list();$('#status').textContent=`Scan complete: ${items.length} finding(s).`}
-catch(e){if(g===gen)$('#status').textContent='Scan failed: '+(e?.message||e)+(typeof Tesseract==='undefined'?' (OCR library did not load)':'')+' Page opened as '+location.protocol}
-finally{busy=false;$('#scan').disabled=!img}}
-$('#scan').onclick=scan;
-$('#reset').onclick=()=>{items.forEach(f=>f.act='Keep');draw();list();record()};
-$('#dl').onclick=()=>canvasOf(true).toBlob(b=>{const a=el('a');a.href=URL.createObjectURL(b);a.download='contextlock-protected.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-if(rec){rec.protected=items.filter(f=>f.act!=='Keep').length;record()}},'image/png');
+const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
+const stats=a=>`<div class="g">${a.map(s=>`<div class="card"><p>${s[0]}</p><div class="num">${s[1]}</div><small>${s[2]}</small></div>`).join('')}</div>`;
+const rows=l=>`<div style="overflow-x:auto"><table><tr><th></th><th>File</th><th>Date</th><th>Score</th><th>Risk</th><th>Status</th><th></th></tr>${l.map(h=>`<tr><td><div class="thumb"></div></td><td>${h[0].replace(/</g,'&lt;')}</td><td>${h[1]}</td><td>${h[2]}</td><td>${tag(lvl(h[2]))}</td><td>${tag(h[3])}</td><td><button onclick="view(${H.indexOf(h)})">View details</button></td></tr>`).join('')||'<tr><td colspan="7">No scans match. Change the filters or start a new scan.</td></tr>'}</table></div>`;
+function view(i){const h=H[i];modal('Scan details',`${h[0].replace(/</g,'&lt;')}<br>Scanned ${h[1]}<br>Illustrative score ${h[2]}/100, ${h[3]}`)}
 
-function stats(){const sum=f=>hist.reduce((t,h)=>t+f(h),0),d=$('#Dashboard'),g=el('div',null,'grid');d.replaceChildren(el('h2','Overview and insights'),g);
-[['Total scans',hist.length],['Sensitive items detected',sum(h=>h.types.length)],['Items protected in exports',sum(h=>h.protected)],['High-risk findings',sum(h=>h.high)]].forEach(([k,v])=>{const c=el('div',k,'card');c.append(el('div',v,'num'));g.append(c)});
-const n={};hist.forEach(h=>h.types.forEach(t=>n[t]=(n[t]||0)+1));const c=el('div',null,'card');c.append(el('h3','Most detected types'));d.append(c);
-const max=Math.max(...Object.values(n));Object.entries(n).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const b=el('div',null,'bar');b.style.width=v/max*100+'%';c.append(el('div',`${k}: ${v}`),b)});
-if(!hist.length)c.append(el('p','Run a scan to see data here.'));
-const h=$('#History'),clr=el('button','Clear history');clr.onclick=()=>{hist=[];rec=null;save('cl_hist',hist);stats()};h.replaceChildren(el('h2','Scan history'),clr);
-hist.forEach(x=>h.append(el('div',`${new Date(x.date).toLocaleString()} · ${x.types.length} finding(s) · risk ${x.score}/100 · ${x.protected?x.protected+' protected in export':'not protected'}`,'card')));
-if(!hist.length)h.append(el('p','No scans saved yet.'))}
-const set=$('#Settings');set.append(el('h2','Protection settings'),el('p',"These settings control ContextLock's own scanning workflow. They do not intercept sharing inside Instagram, WhatsApp or other apps."));
-[['auto','Scan automatically when an image is added'],['email','Warn about email addresses'],['phone','Warn about phone numbers'],['gps','Inspect location metadata'],['alerts','Show high-risk alerts'],['history','Store scan history on this device']].forEach(([k,t])=>{const l=el('label',null,'card row'),i=el('input');i.type='checkbox';i.checked=cfg[k];i.onchange=()=>{cfg[k]=i.checked;save('cl_cfg',cfg)};l.append(i,t);set.append(l)});
-go('Home');
+const P={
+home:()=>`<nav class="nav"><a class="logo" href="#home">ContextLock</a><a onclick="jump('product')" href="javascript:">Product</a><a onclick="jump('how')" href="javascript:">How it works</a><a onclick="jump('security')" href="javascript:">Security</a><button onclick="modal('Sign in','This demo has no accounts. Open the dashboard to explore.')">Sign in</button><a class="btn p" href="#dashboard">Launch dashboard</a></nav>
+<div class="wrap"><section class="hero"><div><h1>Your next privacy breach could be one screenshot away.</h1><p>Inspect your images. Identify exposed information. Protect what matters before you share.</p><br><div class="row"><a class="btn p" href="#upload">Start protecting</a><button onclick="jump('how')">Explore how it works</button></div></div><div class="card"><canvas id="c"></canvas><div class="row line"><span class="grow">Privacy risk ${tag('High')}</span><span>Sensitive findings: <b>04</b></span></div><p>Protection status: review required</p></div></section>
+<div id="product" class="g">${card('Spot exposed details','<p>See emails, phone numbers, addresses and IDs marked on your image.</p>')}${card('Decide item by item','<p>Blur, redact or keep each finding.</p>')}${card('Check before you share','<p>Compare both versions, then export the safer one.</p>')}</div>
+<h1 id="how">How it works</h1><div class="g">${['Upload an image','Scan it','Review findings','Protect details','Preview the result','Export your copy'].map((s,i)=>card(`${i+1}. ${s}`,'')).join('')}</div>
+<div class="two">${card('Why it matters','<p>One screenshot can join a name, a number and an address. Together they can enable phishing, impersonation or unwanted visits.</p>')}${card('What you gain','<p>A pause before posting<br>Clear risk levels<br>You keep the final say</p>')}</div>
+<div class="card"><h3>Product preview</h3><div class="row"><span class="grow">Dashboard, privacy report and editor, all in one flow.</span><a class="btn" href="#results">View a sample report</a></div></div>
+<div id="security" class="g">${card('Questions','<details><summary>Is my image uploaded?</summary><p>No. It stays in your browser.</p></details><details><summary>Is detection real?</summary><p>Not yet. Findings are simulated examples; drag the boxes to cover your own details.</p></details><details><summary>Is protection guaranteed?</summary><p>No. Always check the exported image yourself.</p></details>')}</div>
+<div class="card row"><h3 class="grow">Before you share it, know what you’re exposing.</h3><a class="btn p" href="#upload">Start protecting</a></div><br><p>ContextLock by Team CHAOTIC THREAD: Bhumika Mohanty (Team Leader) and Chaitanya Agrawal. Only the right people get access.</p></div>`,
+dashboard:()=>`<h1>Welcome back.</h1><p>Your privacy workspace is ready. All figures are illustrative demo data.</p>${stats([['Total scans',128,'Demo metric'],['Protected images',96,'Demo metric'],['Risks identified',74,'Demo metric'],['Images reviewed',112,'Demo metric']])}
+<div class="two">${card('Scan activity, last 7 days',`<div class="row" style="align-items:end;height:170px;flex-wrap:nowrap">${[12,19,15,24,18,9,21].map((v,i)=>`<div class="grow" style="min-width:0;text-align:center">${v}<div style="height:${v*5}px;background:linear-gradient(var(--y),var(--b));border-radius:6px 6px 0 0"></div><small>${'Thu Fri Sat Sun Mon Tue Wed'.split(' ')[i]}</small></div>`).join('')}</div>`)}${card('Risk distribution',`<div class="row"><div style="width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--r) 0 28%,var(--w) 0 63%,var(--g) 0);-webkit-mask:radial-gradient(transparent 42px,#000 43px);mask:radial-gradient(transparent 42px,#000 43px)"></div><div><p class="High">High 28%</p><p class="Medium">Medium 35%</p><p class="Low">Low 37%</p></div></div>`)}</div>
+<div class="card"><h3>Recent scans</h3>${rows(H.slice(0,4))}</div><div class="g">${card('Quick actions','<div class="row"><a class="btn p" href="#upload">Upload new image</a><a class="btn" href="#history">View scan history</a><a class="btn" href="#settings">Configure protection</a></div>')}${card('Privacy status',`<p>${H.filter(h=>h[3]=='Review').length} images still need review. Email, phone, address and ID checks are set in Protection Settings.</p>`)}<div id="activity">${card('Recent activity','<div class="line">boarding-pass.jpg protected<br><small>29 Dec, 18:40</small></div><div class="line">team-chat.png exported<br><small>28 Dec, 11:05</small></div><div class="line">college-id.jpg flagged<br><small>27 Dec, 09:12</small></div>')}</div></div>`,
+upload:()=>`<h1>Let’s protect what you’re about to share.</h1><div class="two"><div class="card"><div class="drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();load(event.dataTransfer.files[0])"><h3>Drop an image here</h3><p>PNG, JPG or JPEG, up to 10 MB</p><br><label class="btn p">${img?'Replace image':'Upload image'}<input type="file" accept="image/png,image/jpeg" hidden onchange="load(this.files[0])"></label> ${img?'<button onclick="reset()">Remove image</button>':''}</div><br><canvas id="c"></canvas><p>${name.replace(/</g,'&lt;')}${img?'':' (sample)'}</p><br><button class="p" onclick="go('scan')">Continue to scan</button></div><div>${card('How the review works','<p>1. Scan the image (simulated).<br>2. Check each marked area.<br>3. Blur, redact or keep.<br>4. Preview and export.</p><br><p>Your image never leaves this browser.</p>')}<br>${card('Good candidates','<p>Screenshots of chats<br>ID and boarding passes<br>Bills and delivery labels</p>')}</div></div>`,
+scan:()=>`<h1>Inspecting your image...</h1><p>Simulated demonstration. No real OCR or AI analysis runs.</p><div class="two"><div class="card"><div class="scan"><canvas id="c"></canvas></div></div>${card('Progress','<div class="bar"><i id="pb" style="width:0"></i></div><div id="steps"></div>')}</div>`,
+results:()=>{const s=score();return`<h1>Your privacy report.</h1><p>Illustrative findings at example positions. Drag a box in the editor to fit your image.</p><div class="two"><div class="card"><canvas id="c"></canvas></div><div class="card"><h3>Privacy risk: <span class="${lvl(s)}">${lvl(s).toUpperCase()}</span></h3><div class="num">${s}/100</div><div class="bar"><i style="width:${s}%"></i></div><small>Illustrative score</small></div></div><div class="g">${on().map(i=>`<div class="card"><div class="row"><h3 class="grow">${['✉','☎','⌂','▣'][i]} ${F[i][0]}</h3>${tag(F[i][2])}</div><p>Example: ${F[i][1]}</p><p>Status: ${prot(i)?S[i].a+' applied':S[i].a=='keep'?'Kept visible':'Unprotected'}</p><label class="row"><input type="checkbox" ${S[i].sel?'checked':''} onchange="S[${i}].sel=this.checked;render()"> Selected</label></div>`).join('')}</div><div class="card row">${acts()}<span class="grow"></span><button class="p" onclick="go('editor')">Continue to protection</button></div>`},
+editor:()=>`<h1>Take control of what people see.</h1><div class="two"><div class="card"><div class="row"><button onclick="step(undo,redo)">Undo</button><button onclick="step(redo,undo)">Redo</button><button onclick="save();S=fresh();render()">Reset</button><button class="${before?'on':''}" onclick="before=!before;render()">${before?'Showing original':'Show original'}</button></div><br><canvas id="c" style="touch-action:none;cursor:move"></canvas><small>Drag a box to move it over a detail.</small></div><div class="card"><h3>Protection controls</h3><div class="row">${acts()}</div><p class="line">Intensity (blur)<br><input type="range" min="10" max="30" value="${power}" oninput="power=+this.value;paint('c',!before,true)"></p><h3>Selected findings</h3>${on().map(i=>`<label class="row line"><input type="checkbox" ${S[i].sel?'checked':''} onchange="S[${i}].sel=this.checked;render()"><span class="grow">${i+1}. ${F[i][0]}<br><small>Box width</small> <input type="range" min="60" max="700" value="${S[i].w}" oninput="S[${i}].w=+this.value;paint('c',!before,true)"></span><small>${S[i].a||'none'}</small></label>`).join('')}<br><a class="btn p" href="#preview">Preview</a></div></div>`,
+preview:()=>{const n=on().filter(prot).length;return`<h1>Your image. Your privacy. Your decision.</h1><div class="g">${card('Original image','<canvas id="o"></canvas>')}${card('Protected image','<canvas id="c"></canvas>')}</div>${stats([['Findings reviewed',on().filter(i=>S[i].a).length,'of '+on().length],['Protected',n,'Blurred or redacted'],['Kept',on().filter(i=>S[i].a=='keep').length,'Visible by choice'],['Remaining risk',score()+'/100',lvl(score())+', simulated']])}<div class="row"><button class="p" onclick="dl()">Download protected image</button><a class="btn" href="#editor">Edit protection</a><button onclick="reset();go('upload')">Start new scan</button></div><p>Check the exported image before sharing. Redact is safer than blur for sensitive text.</p>`},
+history:()=>{const l=H.filter(h=>h[0].toLowerCase().includes(q.toLowerCase())&&(rf=='All'||lvl(h[2])==rf)&&(pf=='All'||h[3]==pf)&&(!df||h[1]==df));const sel=(v,o,k)=>`<select aria-label="${k}" onchange="${k}=this.value;render()">${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;return`<h1>Your privacy activity.</h1>${stats([['Records shown',l.length,'After filters'],['High risk',l.filter(h=>h[2]>=70).length,'Score 70+'],['Needs review',l.filter(h=>h[3]=='Review').length,'Unfinished']])}<div class="card"><div class="row"><input class="grow" placeholder="Search files, then press Enter" value="${q.replace(/"/g,'&quot;')}" onchange="q=this.value;render()">${sel(rf,['All','High','Medium','Low'],'rf')}${sel(pf,['All','Protected','Review'],'pf')}<input type="date" value="${df}" onchange="df=this.value;render()"></div>${rows(l)}</div>`},
+settings:()=>{const t=(k,l)=>`<label class="row line"><span class="grow">${l}</span><input type="checkbox" ${cfg[k]?'checked':''} onchange="cfg.${k}=this.checked;toast('Setting saved')"></label>`;return`<h1>Configure your privacy preferences.</h1><p>Settings last until you refresh the page.</p><div class="g">${card('Default protection',`<label class="row line"><span class="grow">Default action</span><select onchange="cfg.act=this.value;toast('Setting saved')"><option value="blur">Blur</option><option value="redact" ${cfg.act=='redact'?'selected':''}>Redact</option></select></label><label class="row line"><span class="grow">Intensity</span><input type="range" min="10" max="30" value="${power}" onchange="power=+this.value;toast('Setting saved')"></label>${t('preview','Apply default action after scan')}`)}${card('Detection preferences',t('Email','Email detection')+t('Phone','Phone detection')+t('Address','Address detection')+t('Identifier','Identifier detection'))}${card('Risk preferences',t('High','High-risk alerts')+t('Medium','Medium-risk alerts')+t('Low','Low-risk alerts'))}${card('Privacy preferences',t('history','Keep local history')+t('notify','Notifications')+'<br><button onclick="H=[];toast(\'Activity history cleared\')">Clear activity history</button>')}</div>`}};
+
+const acts=()=>['blur','redact','keep'].map(a=>`<button onclick="act('${a}')">${a[0].toUpperCase()+a.slice(1)}</button>`).join('');
+const save=()=>{undo.push(JSON.stringify(S));redo=[]};
+function act(a){const l=on().filter(i=>S[i].sel);if(!l.length)return toast('Select a finding first');save();l.forEach(i=>S[i].a=a);render();toast(`${a} applied to ${l.length}`)}
+function step(a,b){if(!a.length)return toast('Nothing to change');b.push(JSON.stringify(S));S=JSON.parse(a.pop());render()}
+function reset(){img=null;name='sample-id-card.png';S=fresh();undo=[];redo=[];before=false;render()}
+function load(f){if(!f||!/image\/(png|jpeg)/.test(f.type)||f.size>1e7)return toast('Choose a PNG or JPG under 10 MB');const r=new FileReader;r.onload=()=>{const i=new Image;i.onload=()=>{img=i;name=f.name;const h=800*i.height/i.width;S=fresh().map((b,n)=>({...b,y:h*(n+1)/5}));undo=[];redo=[];render();toast(`${(f.size/1024).toFixed(0)} KB image loaded`)};i.src=r.result};r.readAsDataURL(f)}
+function dl(){const a=document.createElement('a');a.href=$('#c').toDataURL('image/png');a.download='protected-'+name.replace(/\.\w+$/,'')+'.png';a.click();if(cfg.history)H.unshift([name,new Date().toISOString().slice(0,10),score(),on().some(prot)?'Protected':'Review']);toast('Image exported')}
+function jump(id){$('#'+id).scrollIntoView({behavior:'smooth'})}
+function scan(){let n=0;const L=['Preparing image','Extracting visible text','Checking sensitive information','Reviewing privacy risks','Preparing findings'];const tick=()=>{$('#steps').innerHTML=L.map((s,i)=>`<p class="line ${i<n?'Low':''}">${i<n?'✓':i==n?'◌':'·'} ${s}</p>`).join('');$('#pb').style.width=n*20+'%';if(n++==5){clearInterval(timer);if(cfg.preview)S.forEach(b=>b.a=b.a||cfg.act);go('results')}};tick();timer=setInterval(tick,800)}
+
+function render(){clearInterval(timer);let p=location.hash.slice(1);if(!P[p])p='home';
+const nav=[['dashboard','Overview'],['upload','New scan'],['history','Scan history'],['settings','Protection settings']];
+$('#root').innerHTML=p=='home'?P.home():`<div class="app"><aside><a class="logo" href="#home">ContextLock</a>${nav.map(n=>`<a class="${n[0]==p?'on':''}" href="#${n[0]}">${n[1]}</a>`).join('')}<a href="javascript:" onclick="go('dashboard');setTimeout(()=>jump('activity'),50)">Activity</a><a href="javascript:" onclick="modal('Help & support','Upload an image, run the scan, drag the boxes over your details, choose an action, then export.')">Help & support</a></aside><main><div class="top"><input aria-label="Search scans" placeholder="Search scans" onchange="q=this.value;p='history';go('history');render()"><button onclick="modal('Notifications','college-id.jpg is waiting for review.')">Alerts</button><a class="btn" href="#settings">Settings</a><button onclick="modal('Profile','Demo user. No account or sign-in is connected.')">BM</button></div>${P[p]()}</main></div>`;
+if(p=='preview'){paint('o');paint('c',true)}else if(p=='editor'){paint('c',!before,true);const c=$('#c'),at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{const[x,y]=at(e),i=on().find(i=>{const b=S[i];return x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h});if(i===undefined)return;save();drag={i,dx:x-S[i].x,dy:y-S[i].y};c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;const[x,y]=at(e);S[drag.i].x=x-drag.dx;S[drag.i].y=y-drag.dy;paint('c',!before,true)};c.onpointerup=()=>drag=null}
+else paint('c',p=='results',p!='upload');
+if(p=='scan')scan()}
+onhashchange=()=>{render();scrollTo(0,0)};render();
 </script></body></html>
